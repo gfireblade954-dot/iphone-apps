@@ -1,0 +1,613 @@
+{
+ "updated_at": "2026-12-23T23:23:27+09:00",
+ "last_access": {
+  "www.city.hioki.kagoshima.jp": "2026-12-23",
+  "www.city.satsumasendai.lg.jp": "2026-12-23",
+  "www.sendai-sta-cvp.jp": "2026-12-23"
+ },
+ "areas": [
+  {
+   "name": "薩摩川内市",
+   "links": [
+    {
+     "label": "観光物産ガイドを開く",
+     "url": "https://satsumasendai.gr.jp/"
+    }
+   ]
+  },
+  {
+   "name": "日置市",
+   "links": []
+  }
+ ],
+ "failures": [],
+ "vouchers": [
+  {
+   "id": "hioki-premium-2026",
+   "area": "日置市",
+   "kind": "振興券",
+   "title": "日置市プレミアム付商品券",
+   "place": "「日置市プレミアム付商品券発行事業」取扱店舗として登録された店舗",
+   "sale_start": "2026-10-01",
+   "sale_end": "2027-01-11",
+   "use_start": "2026-10-01",
+   "use_end": "2027-01-11",
+   "premium": "30%（5,000円で6,500円分のプレミアム付商品券を購入）",
+   "limit": "1人あたり最大4口（1口5,000円）",
+   "eligible": null,
+   "sold_out": false,
+   "first_come": true,
+   "benefit": "ポイント還元：プレミアム付商品券利用額（プレミアム分を含む。）の10%。ポイントの利用は2027年2月28日まで",
+   "url": "https://www.city.hioki.kagoshima.jp/shoko/premium/digital_shohinken.html",
+   "checked": "2026-12-23",
+   "certainty": "確認済",
+   "source": "hioki-premium-2026",
+   "history": [
+    {
+     "field": "use_end",
+     "old": "2026-12-31",
+     "found": null,
+     "note": "利用者の指定。公式ページに旧期限の記載なし"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "b4d50350e15a",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "川内とれたて市場「本マグロ祭」",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "dates": [
+    {
+     "start": "2026-12-26",
+     "end": "2026-12-26",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/13064.html"
+    }
+   ],
+   "place": "川内とれたて市場",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/13064.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "5009cca0e8f4",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "市比野温泉杯サッカー大会（第36回高校生大会）",
+   "start": "2026-12-25",
+   "end": "2026-12-27",
+   "dates": [
+    {
+     "start": "2026-12-25",
+     "end": "2026-12-27",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/20401.html"
+    }
+   ],
+   "place": "丸山自然公園グラウンド他",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/20401.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "78c907bacaea",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "入来楽市",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "dates": [
+    {
+     "start": "2026-12-27",
+     "end": "2026-12-27",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/18139.html"
+    }
+   ],
+   "place": "入来麓交流館前庭",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/18139.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "d80fadd8f8ea",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "川内商工高等学校 吹奏楽部 第61回 定期演奏会",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "dates": [
+    {
+     "start": "2026-12-27",
+     "end": "2026-12-27",
+     "url": "https://www.sendai-sta-cvp.jp/event/3906/"
+    }
+   ],
+   "place": "ＳＳプラザせんだい 2階 ヴィーナ・エナジーホール（多目的ホール）",
+   "benefit": "入場無料",
+   "url": "https://www.sendai-sta-cvp.jp/event/3906/",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "ss-plaza-sendai"
+  },
+  {
+   "id": "8b1621fc687c",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "まちぶらスタンプラリー",
+   "start": "2026-11-01",
+   "end": "2026-12-31",
+   "dates": [
+    {
+     "start": "2026-11-01",
+     "end": "2026-12-31",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21790.html"
+    }
+   ],
+   "place": "市内の対象店舗",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21790.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "339cfa4a71b7",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "入来神舞",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "dates": [
+    {
+     "start": "2026-12-31",
+     "end": "2026-12-31",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21836.html"
+    }
+   ],
+   "place": "大宮神社",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21836.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "a6dcdeef48f4",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "甑島のトシドン",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "dates": [
+    {
+     "start": "2026-12-31",
+     "end": "2026-12-31",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21835.html"
+    }
+   ],
+   "place": "下甑町内",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21835.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "8882954518e1",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "16ミリ映画を楽しむつどい（冬）＆アニメ上映会",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "dates": [
+    {
+     "start": "2027-01-05",
+     "end": "2027-01-05",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22076.html"
+    }
+   ],
+   "place": "中央図書館",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22076.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "d8821c851581",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "おはなし実践講座「ペンダントシアター」と「紙皿シアター」を作ろう",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dates": [
+    {
+     "start": "2027-01-09",
+     "end": "2027-01-09",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/20409.html"
+    }
+   ],
+   "place": "中央図書館",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/20409.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "ce701b221f09",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "令和9年薩摩川内市消防出初式を開催します",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "dates": [
+    {
+     "start": "2027-01-09",
+     "end": "2027-01-09",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1050/2/22036.html"
+    }
+   ],
+   "place": "",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1050/2/22036.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "fd751cc5cf1f",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "令和9年二十歳(はたち)のつどいを開催します",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "dates": [
+    {
+     "start": "2027-01-10",
+     "end": "2027-01-10",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1029/3/4/1/1160.html"
+    }
+   ],
+   "place": "",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1029/3/4/1/1160.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "3571c4a863b5",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "第50回 薩摩川内市ジュニアコンサート",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "dates": [
+    {
+     "start": "2027-01-11",
+     "end": "2027-01-11",
+     "url": "https://www.sendai-sta-cvp.jp/event/3904/"
+    }
+   ],
+   "place": "ＳＳプラザせんだい 2階 ヴィーナ・エナジーホール（多目的ホール）",
+   "benefit": "入場料無料",
+   "url": "https://www.sendai-sta-cvp.jp/event/3904/",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "ss-plaza-sendai"
+  },
+  {
+   "id": "3a03f7b5d16a",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "レッツゴー！プラネタリウム（冬）",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "dates": [
+    {
+     "start": "2027-01-15",
+     "end": "2027-01-16",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/18138.html"
+    }
+   ],
+   "place": "少年自然の家",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/18138.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "6808606898e0",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "さつませんだい農緑",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "dates": [
+    {
+     "start": "2027-01-17",
+     "end": "2027-01-17",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21211.html"
+    }
+   ],
+   "place": "ひろちゃん家（水引町）",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21211.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "93eb7877dcd5",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "薩摩川内パパママフェスタを開催します",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "dates": [
+    {
+     "start": "2027-01-17",
+     "end": "2027-01-17",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1221/1222/04001/18385.html"
+    }
+   ],
+   "place": "",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1221/1222/04001/18385.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "3fe33d4e009e",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "わくわく薩摩川内土曜塾(わくわく図書館)",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "dates": [
+    {
+     "start": "2027-01-23",
+     "end": "2027-01-23",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21021.html"
+    }
+   ],
+   "place": "中央図書館",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21021.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "13474b9d9254",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "入来麓冬まつり",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dates": [
+    {
+     "start": "2027-01-24",
+     "end": "2027-01-24",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21590.html"
+    }
+   ],
+   "place": "入来小学校校庭・体育館",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21590.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "05f39d5de3f5",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "第22回地区コミュニティ対抗綱引競技大会",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "dates": [
+    {
+     "start": "2027-01-24",
+     "end": "2027-01-24",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22100.html"
+    }
+   ],
+   "place": "カーフレッツサンアリーナ（サンアリーナせんだい）",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22100.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "673fd94c0590",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "【募集中】鹿児島国際大学公開講座「共助の防災力向上研修～災害場面における避難支援と地域連携を考える～」を開催します",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "dates": [
+    {
+     "start": "2027-01-30",
+     "end": "2027-01-30",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1046/1/2/2/2/17532.html"
+    }
+   ],
+   "place": "",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1046/1/2/2/2/17532.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "e577f0266ed6",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "第32回ダイワグレマスターズ2026全国決勝大会",
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "dates": [
+    {
+     "start": "2027-01-29",
+     "end": "2027-01-31",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22101.html"
+    }
+   ],
+   "place": "甑島",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22101.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "dd58e256340e",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "ファミリー自然体験隊（冬）",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "dates": [
+    {
+     "start": "2027-01-31",
+     "end": "2027-01-31",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22102.html"
+    }
+   ],
+   "place": "少年自然の家",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/22102.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "a774cf9e3896",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "少子化対策・結婚支援！「薩摩川内SDGsチャレンジパートナー」登録企業企画！SS恋活マッチング",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "dates": [
+    {
+     "start": "2027-01-31",
+     "end": "2027-01-31",
+     "url": "https://www.sendai-sta-cvp.jp/event/3897/"
+    },
+    {
+     "start": "2027-02-28",
+     "end": "2027-02-28",
+     "url": "https://www.sendai-sta-cvp.jp/event/3899/"
+    },
+    {
+     "start": "2027-03-28",
+     "end": "2027-03-28",
+     "url": "https://www.sendai-sta-cvp.jp/event/3900/"
+    }
+   ],
+   "place": "SSプラザせんだい 3階 305会議室",
+   "benefit": "会員様500円（非会員様1000円）",
+   "url": "https://www.sendai-sta-cvp.jp/event/3897/",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "ss-plaza-sendai"
+  },
+  {
+   "id": "2d3d155c8936",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "令和8年度原子力防災訓練を実施します",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "dates": [
+    {
+     "start": "2027-02-13",
+     "end": "2027-02-13",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1046/1/2/2/3/15825.html"
+    }
+   ],
+   "place": "",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1046/1/2/2/3/15825.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "336731368417",
+   "area": "薩摩川内市",
+   "kind": "自治体",
+   "title": "【募集中】デジタル活用支援員育成講座のご案内",
+   "start": "2027-02-18",
+   "end": "2027-02-19",
+   "dates": [
+    {
+     "start": "2027-02-18",
+     "end": "2027-02-19",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1035/02003/6/18818.html"
+    }
+   ],
+   "place": "",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1035/02003/6/18818.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "5bf2671c0652",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "薩摩川内音楽祭 コカフェス2027",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "dates": [
+    {
+     "start": "2027-02-20",
+     "end": "2027-02-21",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1007/2/10/14405.html"
+    }
+   ],
+   "place": "",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1007/2/10/14405.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  },
+  {
+   "id": "d2e2b3030ee7",
+   "area": "薩摩川内市",
+   "kind": "イベント",
+   "title": "川内駅前イルミネーション",
+   "start": "2026-11-28",
+   "end": "2027-02-28",
+   "dates": [
+    {
+     "start": "2026-11-28",
+     "end": "2027-02-28",
+     "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21796.html"
+    }
+   ],
+   "place": "川内駅向田口・平佐口、昭和通り、SSプラザせんだい階段",
+   "benefit": "",
+   "url": "https://www.city.satsumasendai.lg.jp/soshiki/1042/2/16/21796.html",
+   "fetched": "2026-12-23",
+   "certainty": "確認済",
+   "source": "satsumasendai-city"
+  }
+ ]
+}

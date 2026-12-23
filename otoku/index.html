@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="振興券・催し">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>振興券・おでかけ情報</title>
+<style>
+  :root { --bg: #f2f2f7; --card: #fff; --text: #1c1c1e; --sub: #63636a; --line: #d8d8dd; --link: #0062cc; --hot: #b3261e; --hotbg: #fdecea; --buy: #1b6e3c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000; --card: #1c1c1e; --text: #f2f2f7; --sub: #a1a1a8; --line: #38383a; --link: #6cb2ff; --hot: #ff9a90; --hotbg: #3a1614; --buy: #7ddc9c; }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0 auto; max-width: 640px;
+    padding: calc(24px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+             calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    background: var(--bg); color: var(--text);
+    font: 17px/1.5 -apple-system, "Hiragino Sans", sans-serif;
+    -webkit-text-size-adjust: 100%; overflow-wrap: anywhere;
+  }
+  h1 { margin: 0; font-size: 28px; line-height: 1.3; }
+  h2 { margin: 6px 0 4px; font-size: 17px; line-height: 1.4; }
+  .section { margin: 24px 0 8px; font-size: 21px; }
+  p { margin: 0; }
+  a { color: var(--link); }
+  .sub { color: var(--sub); font-size: 15px; }
+  fieldset { margin: 12px 0 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; color: var(--sub); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chips button, #reset {
+    min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px;
+    background: var(--card); color: var(--text); font: inherit; font-size: 15px;
+  }
+  .chips button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+  #keyword {
+    width: 100%; min-height: 44px; margin-top: 0; padding: 0 14px; border: 1px solid var(--line);
+    border-radius: 12px; background: var(--card); color: var(--text); font: inherit;
+  }
+  #count { margin: 20px 0 8px; font-weight: 600; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .cards li { padding: 14px 16px 4px; background: var(--card); border-radius: 12px; }
+  .cards li.soon { box-shadow: inset 0 0 0 2px var(--hot); }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--sub); font-size: 13px; }
+  .left { padding: 1px 8px; border-radius: 6px; background: var(--bg); color: var(--text); font-weight: 600; }
+  .soon .left { background: var(--hotbg); color: var(--hot); }
+  .state { padding: 1px 8px; border: 1px solid currentColor; border-radius: 6px; font-weight: 600; }
+  .state.buy { color: var(--buy); }
+  .deadline { font-size: 26px; font-weight: 700; line-height: 1.3; }
+  .soon .deadline { color: var(--hot); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 10px 0 4px; font-size: 15px; }
+  dt { color: var(--sub); white-space: nowrap; }
+  dd { margin: 0; min-width: 0; }
+  dd strong { font-size: 16px; }
+  dd span { display: block; color: var(--sub); font-size: 13px; }
+  details { margin-top: 10px; }
+  summary { min-height: 44px; padding: 10px 0; color: var(--link); font-size: 15px; }
+  .check { color: var(--hot); font-weight: 600; }
+  .when { font-weight: 600; font-size: 16px; }
+  .open { display: flex; align-items: center; min-height: 44px; font-size: 15px; }
+  .open + .open { border-top: 1px solid var(--line); }
+  .box { margin-top: 12px; padding: 24px 16px; background: var(--card); border-radius: 12px; text-align: center; }
+  #reset { margin-top: 12px; background: transparent; color: var(--link); }
+  #links { margin-top: 24px; }
+  #links a { display: flex; align-items: center; min-height: 44px; }
+  #failures { margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>振興券・おでかけ情報</h1>
+<p id="updated" class="sub">読み込み中…</p>
+<div id="app" hidden>
+  <h2 class="section">振興券</h2>
+  <ul id="vouchers" class="cards"></ul>
+  <p id="novoucher" class="box" hidden>いま使える振興券の登録はありません</p>
+  <details id="ended" hidden><summary></summary><ul class="cards"></ul></details>
+  <h2 class="section">イベント・催し</h2>
+  <input id="keyword" type="search" placeholder="キーワード（催し名・場所）" aria-label="キーワード" autocomplete="off">
+  <fieldset><legend>期間</legend><div class="chips" id="period"></div></fieldset>
+  <fieldset><legend>地域（複数選択できます）</legend><div class="chips" id="area"></div></fieldset>
+  <fieldset><legend>種別（複数選択できます）</legend><div class="chips" id="kind"></div></fieldset>
+  <p id="count" role="status"></p>
+  <ul id="list" class="cards"></ul>
+  <div id="empty" class="box" hidden><p>条件に合う情報がありません</p><button id="reset" type="button">絞り込みを解除</button></div>
+  <div id="links"></div>
+  <div id="failures" class="sub" hidden></div>
+</div>
+<noscript>表示にはJavaScriptが必要です。</noscript>
+<script>
+  const KINDS = ["イベント", "セール", "自治体", "還元"];
+  const PERIODS = ["すべて", "今日", "今週末", "今月"];
+  const SOON_DAYS = 3;
+  const VOUCHER_SOON_DAYS = 14;
+  const $ = id => document.getElementById(id);
+  const state = { period: "すべて", area: new Set(), kind: new Set(), keyword: "" };
+  let data;
+
+  // 日付は "YYYY-MM-DD" の文字列で比べる（端末の時差の影響を受けない）
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const today = () => iso(new Date());
+  const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+  const plain = s => s.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function anchor(label, url, className) {
+    const a = el("a", className, label);
+    if (/^https?:\/\//.test(url)) a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function periodRange(period) {
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), week = now.getDay();
+    if (period === "今日") return [today(), today()];
+    // 日曜日は当日だけ、それ以外は次の（土曜日なら当日からの）土日
+    if (period === "今週末") return week === 0 ? [today(), today()] : [iso(new Date(y, m, d + 6 - week)), iso(new Date(y, m, d + 7 - week))];
+    if (period === "今月") return [today(), iso(new Date(y, m + 1, 0))];
+    return null;
+  }
+
+  function dateText({ start, end }) {
+    if (!start) return "日付は要確認";
+    const one = (s, year) => {
+      const [y, m, d] = s.split("-").map(Number);
+      return `${year ? `${y}年` : ""}${m}月${d}日(${"日月火水木金土"[new Date(y, m - 1, d).getDay()]})`;
+    };
+    if (!end) return `${one(start, true)}〜（終了日は要確認）`;
+    return start === end ? one(start, true) : `${one(start, true)}〜${one(end, start.slice(0, 4) !== end.slice(0, 4))}`;
+  }
+
+  function leftText({ start, end }) {
+    const now = today();
+    if (!start || !end) return "要確認";
+    if (start > now) return days(now, start) === 1 ? "明日から" : `${days(now, start)}日後`;
+    if (end === now) return start === now ? "今日" : "今日まで";
+    return `開催中・あと${days(now, end)}日`;
+  }
+
+  // 収集後に終わった日程は、見る時点の日付で外す
+  function current() {
+    const now = today();
+    return data.items
+      .map(item => ({ ...item, dates: item.dates.filter(d => !d.end || d.end >= now) }))
+      .filter(item => item.dates.length)
+      .sort((a, b) => {
+        const key = i => `${i.dates[0].end || "9999"}|${i.dates[0].start || "9999"}|${i.title}`;
+        return key(a) < key(b) ? -1 : 1;
+      });
+  }
+
+  function card(item) {
+    const next = item.dates[0];
+    const soon = next.end && days(today(), next.end) <= SOON_DAYS;
+    const li = el("li", soon ? "soon" : "");
+    const tags = el("div", "tags");
+    tags.append(el("span", "left", leftText(next)), el("span", "", item.kind), el("span", "", item.area));
+    if (item.certainty !== "確認済") tags.append(el("span", "check", "要確認"));
+    li.append(tags, el("h2", "", item.title));
+    const many = item.dates.length > 1;
+    if (!many) li.append(el("p", "when", dateText(next)));
+    if (item.place) li.append(el("p", "sub", `場所：${item.place}`));
+    if (item.benefit) li.append(el("p", "sub", `料金・特典：${item.benefit}`));
+    if (many) for (const d of item.dates) li.append(anchor(`${dateText(d)} の元ページ`, d.url, "open"));
+    else li.append(anchor("元ページを開く", next.url, "open"));
+    return li;
+  }
+
+  // 販売期限と利用期限は別々に判定する
+  function voucherState(v) {
+    const now = today();
+    if (v.use_end && v.use_end < now) return ["end", "終了"];
+    if (v.sold_out || (v.sale_end && v.sale_end < now)) return ["use", "使えるだけ"];
+    if (v.sale_start && v.sale_start > now) return ["before", "販売前"];
+    return v.sale_end ? ["buy", "まだ買える"] : ["unknown", "販売状況は要確認"];
+  }
+
+  function voucherCard(v) {
+    const [state, label] = voucherState(v), now = today();
+    const left = v.use_end ? days(now, v.use_end) : null;
+    const soon = state !== "end" && left !== null && left <= VOUCHER_SOON_DAYS;
+    const missing = v.certainty === "確認済" ? "記載なし" : "記載なし、または要確認";
+    const day = s => dateText({ start: s, end: s });
+    const li = el("li", soon ? "soon" : "");
+    const tags = el("div", "tags");
+    tags.append(el("span", `state ${state}`, label), el("span", "", v.area));
+    if (v.certainty !== "確認済") tags.append(el("span", "check", "要確認"));
+    li.append(tags, el("h2", "", v.title));
+    li.append(el("p", "deadline", left === null ? "利用期限は要確認" : left < 0 ? "利用期限が過ぎました" : left === 0 ? "利用は今日まで" : `利用期限まで あと${left}日`));
+    const dl = el("dl");
+    const row = (name, value, strong) => {
+      const dd = el("dd");
+      dd.append(el(strong ? "strong" : "div", "", value || missing));
+      dl.append(el("dt", "", name), dd);
+      return dd;
+    };
+    for (const [field, name] of [["use_end", "利用期限"], ["sale_end", "販売期限"]]) {
+      const dd = row(name, v[field] && day(v[field]), true);
+      for (const h of v.history.filter(h => h.field === field)) dd.append(el("span", "", `旧期限：${day(h.old)}${h.note ? `（${h.note}）` : ""}`));
+    }
+    const sale = v.sold_out ? "販売終了・完売の記載あり" : state === "before" ? "販売開始前" :
+      !v.sale_end ? "" : v.sale_end < now ? "販売期間は終了" : `販売期間中${v.first_come ? "（先着順のため、売り切れの場合あり）" : ""}`;
+    row("販売状況", sale);
+    row("プレミアム率", v.premium);
+    row("使える場所", v.place);
+    row("購入上限", v.limit);
+    row("購入対象者", v.eligible);
+    if (v.benefit) row("あわせて", v.benefit);
+    row("確認日", day(v.checked));
+    li.append(dl, anchor("公式ページを開く", v.url, "open"));
+    return li;
+  }
+
+  function renderVouchers() {
+    const all = [...data.vouchers].sort((a, b) => (a.use_end || "9999") < (b.use_end || "9999") ? -1 : 1);
+    const ended = all.filter(v => voucherState(v)[0] === "end"), active = all.filter(v => !ended.includes(v));
+    $("vouchers").replaceChildren(...active.map(voucherCard));
+    $("novoucher").hidden = active.length > 0;
+    $("ended").hidden = ended.length === 0;
+    $("ended").querySelector("summary").textContent = `終了した振興券（${ended.length}件）`;
+    $("ended").querySelector("ul").replaceChildren(...ended.map(voucherCard));
+  }
+
+  function render() {
+    const range = periodRange(state.period), words = state.keyword.split(/\s+/).map(plain).filter(Boolean);
+    const all = current();
+    const shown = all.filter(item => {
+      if (state.area.size && !state.area.has(item.area)) return false;
+      if (state.kind.size && !state.kind.has(item.kind)) return false;
+      if (range && !item.dates.some(d => d.start && d.start <= range[1] && (d.end || d.start) >= range[0])) return false;
+      const text = plain([item.title, item.place, item.benefit, item.area].join("|"));
+      return words.every(w => text.includes(w));
+    });
+    for (const button of document.querySelectorAll(".chips button")) {
+      const group = state[button.parentNode.id], value = button.textContent;
+      button.setAttribute("aria-pressed", String(group instanceof Set ? group.has(value) : group === value));
+    }
+    $("count").textContent = shown.length === all.length ? `${all.length}件` : `${shown.length}件（全${all.length}件）`;
+    $("list").replaceChildren(...shown.map(card));
+    $("empty").hidden = shown.length > 0;
+  }
+
+  function chips(id, values) {
+    $(id).replaceChildren(...values.map(value => {
+      const button = el("button", "", value);
+      button.type = "button";
+      button.onclick = () => {
+        const group = state[id];
+        if (group instanceof Set) group.has(value) ? group.delete(value) : group.add(value);
+        else state[id] = value;
+        render();
+      };
+      return button;
+    }));
+  }
+
+  function reset() {
+    state.period = "すべて"; state.area.clear(); state.kind.clear(); state.keyword = $("keyword").value = "";
+    render();
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("items.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      data = await res.json();
+    } catch {
+      if (!data) $("updated").textContent = "データを読み込めませんでした。通信状態を確認して開き直してください。";
+      return;
+    }
+    $("updated").textContent = "最終更新：" + new Date(data.updated_at).toLocaleString("ja-JP", { dateStyle: "medium", timeStyle: "short" });
+    chips("period", PERIODS);
+    chips("area", data.areas.map(a => a.name).filter(name => data.items.some(i => i.area === name)));
+    chips("kind", KINDS.filter(kind => data.items.some(i => i.kind === kind)));
+    $("links").replaceChildren(...data.areas.filter(a => a.links.length).flatMap(a =>
+      [el("p", "sub", `${a.name}のリンク`), ...a.links.map(l => anchor(l.label, l.url))]));
+    $("failures").hidden = data.failures.length === 0;
+    $("failures").textContent = "前回の収集で取得できなかった情報源：" + data.failures.map(f => f.source).join("、");
+    $("app").hidden = false;
+    renderVouchers();
+    render();
+  }
+
+  $("keyword").oninput = e => { state.keyword = e.target.value; render(); };
+  $("reset").onclick = reset;
+  // ホーム画面から開いたままだと日付が古くなるため、戻ってきたら読み直す
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  load();
+</script>
+</body>
+</html>

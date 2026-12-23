@@ -1,0 +1,45 @@
+# 地域ごとの情報源と利用条件
+# 除外・種別の判定は正規表現。件数の内訳は collect.py の実行時に表示される。
+
+defaults:
+  interval_seconds: 3        # 同じサイトへのアクセス間隔（3未満にはできない）
+
+areas:
+  - name: 薩摩川内市
+    # 収集はせず、画面にリンクだけ置くもの
+    links:
+      - label: 観光物産ガイドを開く
+        url: https://satsumasendai.gr.jp/
+    sources:
+      - id: satsumasendai-city
+        name: 薩摩川内市 イベントカレンダー
+        parser: smartcms_calendar
+        url: https://www.city.satsumasendai.lg.jp/calendar.json
+        page: https://www.city.satsumasendai.lg.jp/calendar.html
+        terms: robots.txtなし（404）。転載の規定は見つからず。催し名・日付・場所・リンクだけを使う（2026-12-23確認）
+        municipal_title: 防災|訓練|出初式|表彰|つどいを開催|講座|土曜塾|パパママ
+        exclude_title: 中止|消防団年末特別警戒|市民表彰式|トップセールス|^川内とれたて市場イベント情報$
+        exclude_place: 大韓民国|東京都|熊本市|鹿児島市|大阪|阪神   # 市外での催し
+      - id: ss-plaza-sendai
+        name: SSプラザせんだい
+        parser: ss_plaza
+        url: https://www.sendai-sta-cvp.jp/event/
+        page: https://www.sendai-sta-cvp.jp/event/
+        terms: robots.txtの禁止は /wp-admin/ のみ。転載の規定は見つからず。催し名・日時・会場・料金・リンクだけを使う（2026-12-23確認）
+        exclude_title: 中止
+
+  - name: 日置市
+    sources:
+      # 第1段階ではこの1ページだけを対象にする
+      - id: hioki-premium-2026
+        name: 日置市 プレミアム付商品券
+        parser: voucher_page
+        title: 日置市プレミアム付商品券
+        url: https://www.city.hioki.kagoshima.jp/shoko/premium/digital_shohinken.html
+        page: https://www.city.hioki.kagoshima.jp/shoko/premium/digital_shohinken.html
+        terms: robots.txtなし（404）。無断複製・転用は禁止のため、期限・率などの事実とリンクだけを使う（2026-12-23確認）
+        known_history:
+          # 公式ページには延長後の期限だけがあり、旧期限の記載はない
+          - field: use_end      # sale_end=販売期限、use_end=利用期限
+            old: "2026-12-31"
+            note: 利用者の指定。公式ページに旧期限の記載なし
